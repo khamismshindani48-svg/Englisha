@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parts of the Body - Standard Two English</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            background: linear-gradient(145deg, #f9f3e6 0%, #fff4e0 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ---------- MAIN CONTAINER ---------- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 60px 60px 40px 40px;
+            padding: 30px 30px 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.06);
+            border: 2px solid #ffffff88;
+        }
+
+        /* ---------- HEADER ---------- */
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 4px dashed #f9b83a;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: #f9b83a;
+            color: #2d2d2d;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 6px 22px;
+            border-radius: 40px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 0 #c57f1a;
+        }
+
+        .header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #1f3a5f;
+            text-shadow: 4px 4px 0 #f9d78c, 0 8px 20px rgba(249, 184, 58, 0.25);
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .header h1 span {
+            background: #ffd966;
+            padding: 0 16px;
+            border-radius: 30px;
+            display: inline-block;
+            transform: rotate(-1deg);
+        }
+
+        .header .sub {
+            font-size: 1.5rem;
+            color: #2d5a7a;
+            background: #e3f0fa;
+            display: inline-block;
+            padding: 6px 36px;
+            border-radius: 50px;
+            margin-top: 8px;
+            font-weight: 600;
+            box-shadow: inset 0 -4px 0 #b0cfe0;
+        }
+
+        /* ---------- TOPIC INTRO ---------- */
+        .intro {
+            background: #d9edfa;
+            padding: 16px 28px;
+            border-radius: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 3px solid #b5d4e8;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #13334d;
+            box-shadow: inset 0 -6px 0 #9bbdd6;
+        }
+
+        .intro .emoji-big {
+            font-size: 2rem;
+            display: inline-block;
+            margin: 0 6px;
+        }
+
+        /* ---------- TWO-COLUMN LAYOUT ---------- */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .col-left {
+            flex: 1.2;
+            min-width: 300px;
+        }
+
+        .col-right {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* ---------- BODY DIAGRAM ---------- */
+        .diagram-card {
+            background: #ffffffdd;
+            border-radius: 50px 50px 30px 30px;
+            padding: 25px 20px 20px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            border: 3px solid #fff;
+            text-align: center;
+        }
+
+        .diagram-card h2 {
+            font-size: 1.8rem;
+            color: #1f3a5f;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .diagram-card h2 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #5e7b9c;
+            background: #eef5fa;
+            padding: 2px 16px;
+            border-radius: 30px;
+        }
+
+        .body-diagram {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        /* SVG / body figure */
+        .body-svg {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            cursor: default;
+        }
+
+        .body-svg .part {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .body-svg .part:hover {
+            filter: brightness(1.1) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        .body-svg .part.active {
+            filter: brightness(1.2) drop-shadow(0 0 12px #ffb82e);
+        }
+
+        /* ---------- LABELED PARTS LIST (clickable) ---------- */
+        .parts-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 14px;
+            margin-top: 18px;
+            padding: 12px 8px;
+            background: #f6faff;
+            border-radius: 40px;
+            border: 2px dashed #c7dbe9;
+        }
+
+        .part-tag {
+            background: #ffffff;
+            border: 3px solid #b5d0e3;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1f3a5f;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 #a0bccf;
+            user-select: none;
+        }
+
+        .part-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 #a0bccf;
+            background: #f5fbff;
+        }
+
+        .part-tag:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a0bccf;
+        }
+
+        .part-tag.active-tag {
+            background: #ffd966;
+            border-color: #f0b42a;
+            box-shadow: 0 4px 0 #c57f1a;
+            transform: scale(1.02);
+        }
+
+        /* ---------- RIGHT SIDE CARDS ---------- */
+        .card {
+            background: #ffffffdd;
+            border-radius: 40px 40px 30px 30px;
+            padding: 24px 22px 28px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+            border: 3px solid #fff;
+            backdrop-filter: blur(2px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: #1f3a5f;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            border-bottom: 4px solid #f0d9b0;
+            padding-bottom: 10px;
+        }
+
+        .card h3 .icon {
+            font-size: 2rem;
+        }
+
+        /* ---------- MATCHING GAME ---------- */
+        .match-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .match-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #f8faff;
+            padding: 8px 16px 8px 20px;
+            border-radius: 60px;
+            border: 2px solid #e3edf5;
+            transition: 0.15s;
+        }
+
+        .match-row:hover {
+            background: #f0f7fe;
+        }
+
+        .match-row .label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #2d4b6e;
+            min-width: 80px;
+        }
+
+        .match-row select {
+            flex: 1;
+            min-width: 140px;
+            padding: 10px 14px;
+            border-radius: 40px;
+            border: 3px solid #c5d9ea;
+            background: white;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #1f3a5f;
+            outline: none;
+            transition: 0.15s;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .match-row select:focus {
+            border-color: #f9b83a;
+            box-shadow: 0 0 0 4px #f9b83a55;
+        }
+
+        .match-row .match-feedback {
+            font-size: 1.6rem;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .btn-check {
+            background: #1f3a5f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+            margin-top: 8px;
+            box-shadow: 0 6px 0 #0e1e30;
+            font-family: inherit;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+
+        .btn-check:hover {
+            background: #2b4d7a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #0e1e30;
+        }
+
+        .btn-check:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #0e1e30;
+        }
+
+        .btn-check.reset-btn {
+            background: #e67e22;
+            box-shadow: 0 6px 0 #b85e0e;
+            margin-top: 6px;
+        }
+
+        .btn-check.reset-btn:hover {
+            background: #f39c12;
+        }
+
+        .score-display {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1f3a5f;
+            text-align: center;
+            margin-top: 12px;
+            background: #eaf3fb;
+            padding: 8px;
+            border-radius: 40px;
+        }
+
+        /* ---------- FUN QUIZ ---------- */
+        .quiz-option {
+            display: block;
+            background: #f5faff;
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            border-radius: 40px;
+            border: 3px solid #d6e4f0;
+            cursor: pointer;
+            transition: 0.12s;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #1f3a5f;
+        }
+
+        .quiz-option:hover {
+            background: #eaf3fc;
+            border-color: #aac2d8;
+            transform: scale(1.01);
+        }
+
+        .quiz-option.selected-correct {
+            background: #b7e6b7;
+            border-color: #2e9e2e;
+        }
+
+        .quiz-option.selected-wrong {
+            background: #f8c9c9;
+            border-color: #c0392b;
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .quiz-feedback {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 30px;
+            text-align: center;
+            background: #f0f5fa;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 760px) {
+            .container {
+                padding: 20px 16px 30px;
+                border-radius: 40px;
+            }
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .header .sub {
+                font-size: 1.2rem;
+                padding: 4px 24px;
+            }
+            .row {
+                flex-direction: column;
+            }
+            .col-left,
+            .col-right {
+                min-width: 0;
+            }
+            .part-tag {
+                font-size: 1rem;
+                padding: 6px 16px;
+            }
+            .match-row {
+                padding: 8px 12px;
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 30px;
+            }
+            .match-row .label {
+                min-width: auto;
+            }
+            .match-row select {
+                min-width: auto;
+            }
+            .card h3 {
+                font-size: 1.3rem;
+            }
+            .intro {
+                font-size: 1.1rem;
+                padding: 12px 18px;
+            }
+            .diagram-card h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .header .badge {
+                font-size: 0.85rem;
+                padding: 4px 16px;
+            }
+            .part-tag {
+                font-size: 0.9rem;
+                padding: 5px 12px;
+            }
+            .btn-check {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+        }
+
+        /* ---------- UTILITY ---------- */
+        .text-center {
+            text-align: center;
+        }
+        .mt-10 {
+            margin-top: 10px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ====== HEADER ====== -->
+        <header class="header">
+            <div class="badge">📘 Standard Two · English</div>
+            <h1>
+                <span>DESCRIBING</span>
+            </h1>
+            <div class="sub">🧍 Parts of the Body</div>
+        </header>
+
+        <!-- ====== INTRO ====== -->
+        <div class="intro">
+            <span class="emoji-big">👋</span> Hello! Let's learn the <strong>parts of our body</strong>.
+            Click on a part below or on the picture to see its name!
+            <span class="emoji-big">😊</span>
+        </div>
+
+        <!-- ====== MAIN ROW ====== -->
+        <div class="row">
+
+            <!-- LEFT COLUMN: Diagram + Tags -->
+            <div class="col-left">
+
+                <div class="diagram-card">
+                    <h2>
+                        🧑 Our Body
+                        <small>click to learn</small>
+                    </h2>
+
+                    <!-- SVG BODY DIAGRAM -->
+                    <div class="body-diagram">
+                        <svg class="body-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Body parts diagram">
+                            <!-- HEAD -->
+                            <circle class="part" data-part="head" cx="200" cy="70" r="42" fill="#f7d9aa" stroke="#d4a373" stroke-width="3" />
+                            <circle cx="183" cy="58" r="5" fill="#1f3a5f" />
+                            <circle cx="217" cy="58" r="5" fill="#1f3a5f" />
+                            <path d="M186 80 Q200 92 214 80" stroke="#1f3a5f" stroke-width="3" fill="none" stroke-linecap="round" />
+                            <!-- HAIR -->
+                            <path d="M160 52 Q180 30 200 28 Q220 30 240 52" stroke="#4a2c1a" stroke-width="8" fill="none" stroke-linecap="round" />
+
+                            <!-- NECK -->
+                            <rect class="part" data-part="neck" x="185" y="105" width="30" height="28" rx="6" fill="#f3d1a3" stroke="#d4a373" stroke-width="3" />
+
+                            <!-- SHOULDERS / UPPER TORSO -->
+                            <rect class="part" data-part="shoulders" x="130" y="125" width="140" height="36" rx="18" fill="#f3d1a3" stroke="#d4a373" stroke-width="3" />
+
+                            <!-- CHEST / BELLY -->
+                            <rect class="part" data-part="chest" x="145" y="155" width="110" height="70" rx="20" fill="#f3d1a3" stroke="#d4a373" stroke-width="3" />
+
+                            <!-- LEFT ARM -->
+                            <g class="part" data-part="arm">
+                                <rect x="100" y="130" width="26" height="80" rx="12" fill="#f3d1a3" stroke="#d4a373" stroke-width="3" />
+                                <!-- hand -->
+                                <circle cx="113" cy="218" r="15" fill="#f7d9aa" stroke="#d4a373" stroke-width="3" />
+                            </g>
+
+                            <!-- RIGHT ARM -->
+                            <g class="part" data-part="arm">
+                                <rect x="274" y="130" width="26" height="80" rx="12" fill="#f3d1a3" stroke="#d4a373" stroke-width="3" />
+                                <circle cx="287" cy="218" r="15" fill="#f7d9aa" stroke="#d4a373" stroke-width="3" />
+                            </g>
+
+                            <!-- LEFT LEG -->
+                            <g class="part" data-part="leg">
+                                <rect x="150" y="230" width="34" height="120" rx="14" fill="#f3d1a3" stroke="#d4a373" stroke-width="3" />
+                                <!-- foot -->
+                                <ellipse cx="167" cy="360" rx="22" ry="12" fill="#f7d9aa" stroke="#d4a373" stroke-width="3" />
+                            </g>
+
+                            <!-- RIGHT LEG -->
+                            <g class="part" data-part="leg">
+                                <rect x="216" y="230" width="34" height="120" rx="14" fill="#f3d1a3" stroke="#d4a373" stroke-width="3" />
+                                <ellipse cx="233" cy="360" rx="22" ry="12" fill="#f7d9aa" stroke="#d4a373" stroke-width="3" />
+                            </g>
+
+                            <!-- EYES (already drawn above) -->
+                            <!-- MOUTH (already drawn above) -->
+
+                            <!-- NOSE -->
+                            <path d="M197 67 L200 76 L203 67" stroke="#c28f5c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+                            <!-- LABELS (invisible but accessible) -->
+                            <title>Body parts diagram</title>
+                        </svg>
+                    </div>
+
+                    <!-- Clickable Tags -->
+                    <div class="parts-list" id="partsList">
+                        <span class="part-tag" data-part="head">🧠 Head</span>
+                        <span class="part-tag" data-part="neck">🦒 Neck</span>
+                        <span class="part-tag" data-part="shoulders">🏋️ Shoulders</span>
+                        <span class="part-tag" data-part="chest">🫀 Chest</span>
+                        <span class="part-tag" data-part="arm">💪 Arm</span>
+                        <span class="part-tag" data-part="leg">🦵 Leg</span>
+                    </div>
+
+                    <div id="partMessage" style="margin-top:16px; font-size:1.3rem; font-weight:600; color:#1f3a5f; min-height:3rem; background:#eef5fa; border-radius:40px; padding:12px 20px; border:2px solid #d4e2ed;">
+                        👆 Click a body part to learn its name!
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Matching + Quiz -->
+            <div class="col-right">
+
+                <!-- ===== MATCHING GAME ===== -->
+                <div class="card">
+                    <h3>
+                        <span class="icon">🧩</span> Match the Part
+                    </h3>
+                    <p style="margin-bottom:14px; color:#2d5a7a; font-weight:500;">
+                        Choose the correct body part for each description.
+                    </p>
+
+                    <div class="match-grid" id="matchGrid">
+                        <!-- row 1 -->
+                        <div class="match-row">
+                            <span class="label">👁️ You see with</span>
+                            <select class="match-select" data-answer="eyes">
+                                <option value="">— select —</option>
+                                <option value="eyes">Eyes</option>
+                                <option value="ears">Ears</option>
+                                <option value="nose">Nose</option>
+                                <option value="mouth">Mouth</option>
+                            </select>
+                            <span class="match-feedback"></span>
+                        </div>
+                        <!-- row 2 -->
+                        <div class="match-row">
+                            <span class="label">👂 You hear with</span>
+                            <select class="match-select" data-answer="ears">
+                                <option value="">— select —</option>
+                                <option value="eyes">Eyes</option>
+                                <option value="ears">Ears</option>
+                                <option value="nose">Nose</option>
+                                <option value="mouth">Mouth</option>
+                            </select>
+                            <span class="match-feedback"></span>
+                        </div>
+                        <!-- row 3 -->
+                        <div class="match-row">
+                            <span class="label">👃 You smell with</span>
+                            <select class="match-select" data-answer="nose">
+                                <option value="">— select —</option>
+                                <option value="eyes">Eyes</option>
+                                <option value="ears">Ears</option>
+                                <option value="nose">Nose</option>
+                                <option value="mouth">Mouth</option>
+                            </select>
+                            <span class="match-feedback"></span>
+                        </div>
+                        <!-- row 4 -->
+                        <div class="match-row">
+                            <span class="label">👄 You eat with</span>
+                            <select class="match-select" data-answer="mouth">
+                                <option value="">— select —</option>
+                                <option value="eyes">Eyes</option>
+                                <option value="ears">Ears</option>
+                                <option value="nose">Nose</option>
+                                <option value="mouth">Mouth</option>
+                            </select>
+                            <span class="match-feedback"></span>
+                        </div>
+                    </div>
+
+                    <button class="btn-check" id="checkMatchBtn">✅ Check Answers</button>
+                    <button class="btn-check reset-btn" id="resetMatchBtn">🔄 Reset Game</button>
+
+                    <div class="score-display" id="matchScore">⭐ Score: 0 / 4</div>
+                </div>
+
+                <!-- ===== FUN QUIZ ===== -->
+                <div class="card">
+                    <h3>
+                        <span class="icon">❓</span> Quick Quiz
+                    </h3>
+                    <p style="margin-bottom:12px; color:#2d5a7a; font-weight:500;">
+                        <strong>Which part helps you walk?</strong>
+                    </p>
+
+                    <div id="quizOptions">
+                        <div class="quiz-option" data-quiz="legs">🦵 Legs</div>
+                        <div class="quiz-option" data-quiz="arms">💪 Arms</div>
+                        <div class="quiz-option" data-quiz="head">🧠 Head</div>
+                        <div class="quiz-option" data-quiz="shoulders">🏋️ Shoulders</div>
+                    </div>
+
+                    <div class="quiz-feedback" id="quizFeedback">
+                        🤔 Choose an answer above!
+                    </div>
+
+                    <button class="btn-check reset-btn" id="resetQuizBtn" style="margin-top:12px;">🔄 Try Another</button>
+                </div>
+
+            </div>
+            <!-- end right col -->
+        </div>
+        <!-- end row -->
+
+        <!-- ===== FOOTER ===== -->
+        <div style="text-align:center; margin-top:40px; color:#4e6e8a; font-size:1.05rem; border-top:3px dashed #d9e4ed; padding-top:20px;">
+            🌟 Keep learning and exploring your amazing body! 🌟
+        </div>
+
+    </div>
+    <!-- end container -->
+
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <!-- ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- DATA ----------
+            const partNames = {
+                head: 'Head',
+                neck: 'Neck',
+                shoulders: 'Shoulders',
+                chest: 'Chest',
+                arm: 'Arm',
+                leg: 'Leg'
+            };
+
+            const partEmojis = {
+                head: '🧠',
+                neck: '🦒',
+                shoulders: '🏋️',
+                chest: '🫀',
+                arm: '💪',
+                leg: '🦵'
+            };
+
+            // ---------- DOM REFS ----------
+            const svgParts = document.querySelectorAll('.part');
+            const tagParts = document.querySelectorAll('.part-tag');
+            const messageEl = document.getElementById('partMessage');
+
+            // ---------- HIGHLIGHT / SHOW PART ----------
+            function showPart(partKey) {
+                // clear all active states
+                svgParts.forEach(el => el.classList.remove('active'));
+                tagParts.forEach(el => el.classList.remove('active-tag'));
+
+                if (partKey && partNames[partKey]) {
+                    // highlight svg
+                    svgParts.forEach(el => {
+                        if (el.dataset.part === partKey) {
+                            el.classList.add('active');
+                        }
+                    });
+                    // highlight tag
+                    tagParts.forEach(el => {
+                        if (el.dataset.part === partKey) {
+                            el.classList.add('active-tag');
+                        }
+                    });
+
+                    const name = partNames[partKey];
+                    const emoji = partEmojis[partKey] || '🌟';
+                    messageEl.innerHTML = `${emoji} <strong>${name}</strong> — great job! 👏`;
+                } else {
+                    messageEl.innerHTML = '👆 Click a body part to learn its name!';
+                }
+            }
+
+            // ---------- CLICK HANDLERS ----------
+            // SVG parts
+            svgParts.forEach(el => {
+                el.addEventListener('click', function(e) {
+                    const part = this.dataset.part;
+                    if (part) showPart(part);
+                });
+                // also add touch support
+                el.addEventListener('touchstart', function(e) {
+                    const part = this.dataset.part;
+                    if (part) showPart(part);
+                });
+            });
+
+            // Tag parts
+            tagParts.forEach(el => {
+                el.addEventListener('click', function() {
+                    const part = this.dataset.part;
+                    if (part) showPart(part);
+                });
+            });
+
+            // ---------- MATCHING GAME ----------
+            const matchSelects = document.querySelectorAll('.match-select');
+            const matchFeedback = document.querySelectorAll('.match-feedback');
+            const matchScoreEl = document.getElementById('matchScore');
+            const checkBtn = document.getElementById('checkMatchBtn');
+            const resetBtn = document.getElementById('resetMatchBtn');
+
+            let matchScore = 0;
+
+            function updateMatchScore() {
+                let correct = 0;
+                matchSelects.forEach((sel, idx) => {
+                    const fb = matchFeedback[idx];
+                    const isCorrect = sel.value === sel.dataset.answer;
+                    if (sel.value && isCorrect) {
+                        fb.textContent = '✅';
+                        correct++;
+                    } else if (sel.value && !isCorrect) {
+                        fb.textContent = '❌';
+                    } else {
+                        fb.textContent = '⬜';
+                    }
+                });
+                matchScore = correct;
+                matchScoreEl.textContent = `⭐ Score: ${correct} / ${matchSelects.length}`;
+            }
+
+            function checkMatch() {
+                let allSelected = true;
+                matchSelects.forEach(sel => {
+                    if (!sel.value) allSelected = false;
+                });
+                if (!allSelected) {
+                    matchScoreEl.textContent = '⚠️ Please select an answer for each row!';
+                    return;
+                }
+                updateMatchScore();
+                // show correct / wrong
+                matchSelects.forEach((sel, idx) => {
+                    const fb = matchFeedback[idx];
+                    const isCorrect = sel.value === sel.dataset.answer;
+                    if (sel.value && isCorrect) {
+                        fb.textContent = '✅';
+                    } else if (sel.value && !isCorrect) {
+                        fb.textContent = '❌';
+                    }
+                });
+                matchScoreEl.textContent = `⭐ Score: ${matchScore} / ${matchSelects.length}`;
+            }
+
+            function resetMatch() {
+                matchSelects.forEach((sel, idx) => {
+                    sel.value = '';
+                    matchFeedback[idx].textContent = '⬜';
+                });
+                matchScoreEl.textContent = '⭐ Score: 0 / 4';
+            }
+
+            // Auto-update score on change
+            matchSelects.forEach(sel => {
+                sel.addEventListener('change', function() {
+                    // just update feedback icons
+                    matchSelects.forEach((s, idx) => {
+                        const fb = matchFeedback[idx];
+                        if (s.value && s.value === s.dataset.answer) {
+                            fb.textContent = '✅';
+                        } else if (s.value) {
+                            fb.textContent = '❌';
+                        } else {
+                            fb.textContent = '⬜';
+                        }
+                    });
+                    // update score only if all selected
+                    let allSelected = true;
+                    matchSelects.forEach(s => { if (!s.value) allSelected = false; });
+                    if (allSelected) {
+                        updateMatchScore();
+                    } else {
+                        matchScoreEl.textContent = '⭐ Score: 0 / 4';
+                    }
+                });
+            });
+
+            checkBtn.addEventListener('click', checkMatch);
+            resetBtn.addEventListener('click', resetMatch);
+
+            // ---------- QUIZ ----------
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            const quizFeedback = document.getElementById('quizFeedback');
+            const resetQuizBtn = document.getElementById('resetQuizBtn');
+
+            let quizAnswered = false;
+            const correctQuizAnswer = 'legs';
+
+            quizOptions.forEach(opt => {
+                opt.addEventListener('click', function() {
+                    if (quizAnswered) {
+                        quizFeedback.textContent = '⏳ You already answered! Click "Try Another" to go again.';
+                        return;
+                    }
+                    const chosen = this.dataset.quiz;
+                    const isCorrect = chosen === correctQuizAnswer;
+
+                    // disable all
+                    quizOptions.forEach(o => o.classList.add('disabled'));
+
+                    if (isCorrect) {
+                        this.classList.add('selected-correct');
+                        quizFeedback.innerHTML = '🎉 <strong>Correct!</strong> Yes, legs help us walk and run! 🏃';
+                    } else {
+                        this.classList.add('selected-wrong');
+                        quizFeedback.innerHTML = '❌ Oops! Try again. Which part do we use for <strong>walking</strong>? (Hint: it\'s not arms or head!)';
+                        // re-enable after 1.5s so they can try again
+                        setTimeout(() => {
+                            quizOptions.forEach(o => o.classList.remove('disabled', 'selected-wrong'));
+                            quizFeedback.innerHTML = '🤔 Choose an answer above!';
+                            quizAnswered = false;
+                        }, 1600);
+                        return;
+                    }
+
+                    quizAnswered = true;
+                });
+            });
+
+            resetQuizBtn.addEventListener('click', function() {
+                quizOptions.forEach(o => {
+                    o.classList.remove('selected-correct', 'selected-wrong', 'disabled');
+                });
+                quizFeedback.innerHTML = '🤔 Choose an answer above!';
+                quizAnswered = false;
+            });
+
+            // ---------- INIT ----------
+            // show a default greeting
+            showPart(null);
+
+            // small helper: if a part is clicked via SVG, also update tags
+            // already handled above
+
+            // ---------- EXTRA: make all part names clickable in message? no need
+
+            console.log('🌟 Parts of the Body lesson ready!');
+        })();
+    </script>
+
+</body>
+</html>
